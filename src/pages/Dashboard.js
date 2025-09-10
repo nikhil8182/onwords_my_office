@@ -169,26 +169,11 @@ const Dashboard = () => {
     }
   };
 
-  const stats = [
-    { icon: '📊', value: '156', label: 'Total Leads', color: '#3B82F6' },
-    { icon: '👥', value: '23', label: 'Active Clients', color: '#10B981' },
-    { icon: '💰', value: '₹1.2M', label: 'Revenue', color: '#8B5CF6' },
-    { icon: '📈', value: '+12%', label: 'Growth', color: '#F59E0B' }
-  ];
+  const stats = [];
 
-  const quickActions = [
-    { icon: '➕', title: 'Add Lead', description: 'Create a new lead entry' },
-    { icon: '📞', title: 'Schedule Call', description: 'Book a client meeting' },
-    { icon: '📊', title: 'View Reports', description: 'Check analytics' },
-    { icon: '⚙️', title: 'Settings', description: 'Manage preferences' }
-  ];
+  const quickActions = [];
 
-  const recentActivities = [
-    { icon: '📞', title: 'Call with John Doe', time: '2 hours ago' },
-    { icon: '📧', title: 'Email sent to Jane Smith', time: '4 hours ago' },
-    { icon: '📊', title: 'Report generated', time: '1 day ago' },
-    { icon: '👥', title: 'New client onboarded', time: '2 days ago' }
-  ];
+  const recentActivities = [];
 
   if (loading) {
     return (
@@ -230,74 +215,46 @@ const Dashboard = () => {
         </div>
 
         {/* Stats Grid */}
-        <div style={styles.statsGrid}>
-          {stats.map((stat, index) => (
-            <div 
-              key={index} 
-              style={styles.statCard}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
-              }}
-            >
-              <div style={{...styles.statIcon, backgroundColor: `${stat.color}20`, color: stat.color}}>
-                {stat.icon}
-              </div>
-              <div style={styles.statValue}>{stat.value}</div>
-              <div style={styles.statLabel}>{stat.label}</div>
-            </div>
-          ))}
-        </div>
+        {stats.length === 0 && (
+          <div style={{
+            padding: '1rem',
+            border: `1px dashed ${currentTheme.border}`,
+            borderRadius: '8px',
+            color: currentTheme.textSecondary,
+            marginBottom: '2rem'
+          }}>
+            No statistics available.
+          </div>
+        )}
 
         {/* Quick Actions */}
         <div style={styles.quickActions}>
           <h2 style={styles.sectionTitle}>Quick Actions</h2>
-          <div style={styles.actionGrid}>
-            {quickActions.map((action, index) => (
-              <div 
-                key={index} 
-                style={styles.actionCard}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = currentTheme.hover;
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = currentTheme.surface;
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <span style={styles.actionIcon}>{action.icon}</span>
-                <div style={styles.actionTitle}>{action.title}</div>
-                <div style={styles.actionDescription}>{action.description}</div>
-              </div>
-            ))}
-          </div>
+          {quickActions.length === 0 && (
+            <div style={{
+              padding: '1rem',
+              border: `1px dashed ${currentTheme.border}`,
+              borderRadius: '8px',
+              color: currentTheme.textSecondary
+            }}>
+              No quick actions configured.
+            </div>
+          )}
         </div>
 
         {/* Recent Activity */}
         <div style={styles.recentActivity}>
           <h2 style={styles.sectionTitle}>Recent Activity</h2>
-          {recentActivities.map((activity, index) => (
-            <div 
-              key={index} 
-              style={{
-                ...styles.activityItem,
-                borderBottom: index === recentActivities.length - 1 ? 'none' : styles.activityItem.borderBottom
-              }}
-            >
-              <div style={{...styles.activityIcon, color: accentColor}}>
-                {activity.icon}
-              </div>
-              <div style={styles.activityContent}>
-                <div style={styles.activityTitle}>{activity.title}</div>
-                <div style={styles.activityTime}>{activity.time}</div>
-              </div>
+          {recentActivities.length === 0 && (
+            <div style={{
+              padding: '1rem',
+              border: `1px dashed ${currentTheme.border}`,
+              borderRadius: '8px',
+              color: currentTheme.textSecondary
+            }}>
+              No recent activity.
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>

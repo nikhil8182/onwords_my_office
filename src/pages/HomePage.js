@@ -83,28 +83,7 @@ const HomePage = () => {
     }
   };
 
-  const features = [
-    {
-      icon: '📊',
-      title: 'Lead Analytics',
-      description: 'Track and analyze your leads with powerful analytics dashboard'
-    },
-    {
-      icon: '👥',
-      title: 'CRM Management',
-      description: 'Manage customer relationships and interactions efficiently'
-    },
-    {
-      icon: '💰',
-      title: 'Finance Tracking',
-      description: 'Monitor your financial health with comprehensive reports'
-    },
-    {
-      icon: '👨‍💼',
-      title: 'HR Management',
-      description: 'Streamline human resources and employee management'
-    }
-  ];
+  const features = [];
 
   return (
     <div style={styles.mainContent}>
@@ -145,19 +124,21 @@ const HomePage = () => {
             From lead tracking to HR management, everything you need in one place.
           </p>
 
-          <div style={styles.featureGrid}>
-            {features.map((feature, index) => (
-              <div key={index} style={styles.featureCard}>
-                <span style={styles.featureIcon}>{feature.icon}</span>
-                <h4 style={styles.featureTitle}>{feature.title}</h4>
-                <p style={styles.featureDescription}>{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          {features.length === 0 && (
+            <div style={{
+              padding: '1rem',
+              border: `1px dashed ${currentTheme.border}`,
+              borderRadius: '8px',
+              color: currentTheme.textSecondary,
+              textAlign: 'center'
+            }}>
+              No features to display yet.
+            </div>
+          )}
 
           <div style={styles.loginPrompt}>
             <p style={styles.loginText}>
-              <strong>Ready to get started?</strong> Sign in with your Google account to access your personalized dashboard.
+              Sign in with your Google account to access your dashboard.
             </p>
             <p style={styles.loginNote}>
               Click the "Sign in with Google" button in the top-right corner to begin.
